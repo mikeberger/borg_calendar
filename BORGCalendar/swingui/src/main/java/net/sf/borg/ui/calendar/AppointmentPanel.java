@@ -13,7 +13,6 @@
 package net.sf.borg.ui.calendar;
 
 import com.toedter.calendar.JDateChooser;
-import lombok.Getter;
 import net.sf.borg.common.*;
 import net.sf.borg.model.*;
 import net.sf.borg.model.Model.ChangeEvent;
@@ -99,7 +98,6 @@ public class AppointmentPanel extends JPanel implements PopupOptionsListener, Mo
     private JCheckBox holidayCheckBox;
 
     // currently shown appt key
-    @Getter
     private int currentlyShownAppointmentKey;
 
     // number of days spinner for N days repeat
@@ -755,7 +753,7 @@ public class AppointmentPanel extends JPanel implements PopupOptionsListener, Mo
                         return;
                     appt.decrypt(pw);
 
-                    
+
                     appointmentBodyTextArea.setText(appt.getBody());
                     apptTitleField.setText(appt.getTitle());
 
@@ -1325,7 +1323,7 @@ public class AppointmentPanel extends JPanel implements PopupOptionsListener, Mo
                     appointmentBodyTextArea.setText("");
                     appointmentBodyTextArea.setEditable(false);
                     decryptButton.setEnabled(true);
-                } else {                  
+                } else {
                     appointmentBodyTextArea.setText(appt.getBody());
                     apptTitleField.setText(appt.getTitle());
                 }
@@ -1337,13 +1335,13 @@ public class AppointmentPanel extends JPanel implements PopupOptionsListener, Mo
 
                     if (sel.equals("red") || sel.equals(COLOR1)) {
                         colorComboBox.setSelectedIndex(0);
-                    } else if (sel.equals("blue")|| sel.equals(COLOR2)) {
+                    } else if (sel.equals("blue") || sel.equals(COLOR2)) {
                         colorComboBox.setSelectedIndex(1);
-                    } else if (sel.equals("green")|| sel.equals(COLOR3)) {
+                    } else if (sel.equals("green") || sel.equals(COLOR3)) {
                         colorComboBox.setSelectedIndex(2);
-                    } else if (sel.equals("black")|| sel.equals(COLOR4)) {
+                    } else if (sel.equals("black") || sel.equals(COLOR4)) {
                         colorComboBox.setSelectedIndex(3);
-                    } else if (sel.equals("white")|| sel.equals(COLOR5)) {
+                    } else if (sel.equals("white") || sel.equals(COLOR5)) {
                         colorComboBox.setSelectedIndex(4);
                     } else {
                         // if int, then update the color chooser, otherwise,
@@ -1527,5 +1525,9 @@ public class AppointmentPanel extends JPanel implements PopupOptionsListener, Mo
         } catch (Exception e) {
             Errmsg.getErrorHandler().errmsg(e);
         }
+    }
+
+    public int getCurrentlyShownAppointmentKey() {
+        return this.currentlyShownAppointmentKey;
     }
 }

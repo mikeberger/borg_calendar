@@ -3,7 +3,7 @@ package net.sf.borg.model.entity;
 import java.util.Date;
 
 public interface SyncableEntity {
-	
+
 	enum ObjectType {
 		APPOINTMENT, TASK, PROJECT, SUBTASK, REMOTE
 	}

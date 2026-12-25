@@ -24,41 +24,84 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
-import lombok.Data;
+
+import java.util.Objects;
 
 /**
  * Each BorgOption instance holds a single row from the options table in the database
  */
-@XmlRootElement(name="Option")
+@XmlRootElement(name = "Option")
 @XmlAccessorType(XmlAccessType.NONE)
-@Data
-public class Option
-{
-	
-	/** for JAXB */
-	@SuppressWarnings("unused")
-	private Option(){
-	  // empty
-	}
-	
-	/**
-	 * Instantiates a new borg option.
-	 * 
-	 * @param key the key
-	 * @param value the value
-	 */
-	public Option(String key, String value)
-	{
-		this.key = key;
-		this.value = value;
-	}
-	
-	
-	/** The key. */
-	@XmlElement(name="Key")
-	private String key;
-	
-	/** The value. */
-	@XmlElement(name="Value")
-	private String value;
+public class Option {
+
+    /**
+     * for JAXB
+     */
+    @SuppressWarnings("unused")
+    private Option() {
+        // empty
+    }
+
+    /**
+     * Instantiates a new borg option.
+     *
+     * @param key   the key
+     * @param value the value
+     */
+    public Option(String key, String value) {
+        this.key = key;
+        this.value = value;
+    }
+
+
+    /**
+     * The key.
+     */
+    @XmlElement(name = "Key")
+    private String key;
+
+    /**
+     * The value.
+     */
+    @XmlElement(name = "Value")
+    private String value;
+
+    public String getKey() {
+        return this.key;
+    }
+
+    public String getValue() {
+        return this.value;
+    }
+
+    public void setKey(String key) {
+        this.key = key;
+    }
+
+    public void setValue(String value) {
+        this.value = value;
+    }
+
+    protected boolean canEqual(final Object other) {
+        return other instanceof Option;
+    }
+
+    public String toString() {
+        return "Option(key=" + this.getKey() + ", value=" + this.getValue() + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Option option = (Option) o;
+        return Objects.equals(getKey(), option.getKey()) && Objects.equals(getValue(), option.getValue());
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hashCode(getKey());
+        result = 31 * result + Objects.hashCode(getValue());
+        return result;
+    }
 }

@@ -1,7 +1,5 @@
 package net.sf.borg.ui.util;
 
-import lombok.Getter;
-import lombok.Setter;
 import net.sf.borg.common.Resource;
 import net.sf.borg.model.Theme;
 
@@ -10,20 +8,18 @@ import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 
-public class ColorComboBox extends JComboBox<String>{
+public class ColorComboBox extends JComboBox<String> {
 
-  
-	private static final long serialVersionUID = 1L;
 
-	/**
+    private static final long serialVersionUID = 1L;
+
+    /**
      * renders the color selection pull-down with colored boxes as the choices.
      */
     static private class ColorBoxRenderer extends JLabel implements ListCellRenderer<Object> {
 
         private static final long serialVersionUID = 1L;
 
-        @Getter
-        @Setter
         private Color chosenColor = Color.black;
 
         /**
@@ -79,12 +75,17 @@ public class ColorComboBox extends JComboBox<String>{
             return this;
         }
 
+        public Color getChosenColor() {
+            return this.chosenColor;
+        }
+
+        public void setChosenColor(Color chosenColor) {
+            this.chosenColor = chosenColor;
+        }
     }
 
     static private class ComboItemListener implements ItemListener {
 
-        @Getter
-        @Setter
         private boolean active = true;
 
         private final ColorBoxRenderer cbr;
@@ -111,6 +112,13 @@ public class ColorComboBox extends JComboBox<String>{
             }
         }
 
+        public boolean isActive() {
+            return this.active;
+        }
+
+        public void setActive(boolean active) {
+            this.active = active;
+        }
     }
 
     /**
@@ -126,8 +134,7 @@ public class ColorComboBox extends JComboBox<String>{
         /**
          * Instantiates a new solid combo box icon.
          *
-         * @param col
-         *            the color
+         * @param col the color
          */
         public SolidComboBoxIcon(Color col) {
             color = col;
@@ -172,7 +179,7 @@ public class ColorComboBox extends JComboBox<String>{
 
     private final ComboItemListener comboItemListener = new ComboItemListener(cbr, this);
 
-    private static final String[] colors = { Theme.COLOR1, Theme.COLOR2, Theme.COLOR3, Theme.COLOR4, Theme.COLOR5, "strike", "chosen", "choose" };
+    private static final String[] colors = {Theme.COLOR1, Theme.COLOR2, Theme.COLOR3, Theme.COLOR4, Theme.COLOR5, "strike", "chosen", "choose"};
 
     public ColorComboBox() {
 
@@ -186,15 +193,15 @@ public class ColorComboBox extends JComboBox<String>{
         this.addItemListener(comboItemListener);
     }
 
-    public Color getChosenColor(){
+    public Color getChosenColor() {
         return cbr.getChosenColor();
     }
 
-    public void setChosenColor(Color color){
+    public void setChosenColor(Color color) {
         cbr.setChosenColor(color);
     }
 
-    public void setActive(boolean active){
+    public void setActive(boolean active) {
         comboItemListener.setActive(active);
     }
 }

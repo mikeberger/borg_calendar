@@ -27,59 +27,62 @@ import java.util.Date;
  */
 public interface CalendarEntity {
 
-	/**
-	 * Gets the text.
-	 * 
-	 * @return the text
-	 */
+    /**
+     * Gets the text.
+     *
+     * @return the text
+     */
     String getText();
-	
-	/**
-	 * Gets the color.
-	 * 
-	 * @return the color
-	 */
+
+    /**
+     * Gets the color.
+     *
+     * @return the color
+     */
     String getColor();
-	
-	/**
-	 * Gets the date.
-	 * 
-	 * @return the date
-	 */
+
+    /**
+     * Gets the date.
+     *
+     * @return the date
+     */
     Date getDate();
-	
-	/**
-	 * Gets the duration.
-	 * 
-	 * @return the duration
-	 */
+
+    /**
+     * Gets the duration.
+     *
+     * @return the duration
+     */
     Integer getDuration();
-	
-	/**
-	 * Gets the todo flag.
-	 * 
-	 * @return the todo flag
-	 */
+
+    /**
+     * Gets the todo flag.
+     *
+     * @return the todo flag
+     */
     boolean isTodo();
-	
-	/**
-	 * Gets the next todo date.
-	 * 
-	 * @return the next todo date
-	 */
+
+    /**
+     * Gets the next todo date.
+     *
+     * @return the next todo date
+     */
     Date getNextTodo();
-	
-	/**
-	 * Gets the priority
-	 * @return the priority
-	 */
+
+    /**
+     * Gets the priority
+     *
+     * @return the priority
+     */
     Integer getPriority();
-	
-	boolean isPrivate();
-	
-	Date getCreateTime();
-	Date getLastMod();
-	
-	String getTitle();
-	String getBody();
+
+    boolean isPrivate();
+
+    Date getCreateTime();
+
+    Date getLastMod();
+
+    String getTitle();
+
+    String getBody();
 }

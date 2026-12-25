@@ -21,18 +21,16 @@ package net.sf.borg.model.entity;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 
+import java.util.Date;
+import java.util.Objects;
 
 
 /**
  * The Tasklog Entity
  */
-@XmlRootElement(name="Tasklog")
+@XmlRootElement(name = "Tasklog")
 @XmlAccessorType(XmlAccessType.FIELD)
-@Data
-@EqualsAndHashCode(callSuper=true)
 public class Tasklog extends KeyedEntity<Tasklog> {
 
 
@@ -41,7 +39,28 @@ public class Tasklog extends KeyedEntity<Tasklog> {
 	private java.util.Date logTime;
 	private String Description;
 	private Integer Task;
-	
+
+	public Tasklog() {
+	}
+
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+		if (!super.equals(o)) return false;
+
+		Tasklog tasklog = (Tasklog) o;
+		return Objects.equals(getLogTime(), tasklog.getLogTime()) && Objects.equals(getDescription(), tasklog.getDescription()) && Objects.equals(getTask(), tasklog.getTask());
+	}
+
+	@Override
+	public int hashCode() {
+		int result = super.hashCode();
+		result = 31 * result + Objects.hashCode(getLogTime());
+		result = 31 * result + Objects.hashCode(getDescription());
+		result = 31 * result + Objects.hashCode(getTask());
+		return result;
+	}
 
 	/* (non-Javadoc)
 	 * @see net.sf.borg.model.entity.KeyedEntity#clone()
@@ -49,10 +68,43 @@ public class Tasklog extends KeyedEntity<Tasklog> {
 	@Override
 	protected Tasklog clone() {
 		Tasklog dst = new Tasklog();
-		dst.setKey( getKey());
-		dst.setLogTime( getLogTime() );
-		dst.setDescription( getDescription() );
-		dst.setTask( getTask() );
-		return(dst);
+		dst.setKey(getKey());
+		dst.setLogTime(getLogTime());
+		dst.setDescription(getDescription());
+		dst.setTask(getTask());
+		return (dst);
 	}
+
+	public Date getLogTime() {
+		return this.logTime;
+	}
+
+	public String getDescription() {
+		return this.Description;
+	}
+
+	public Integer getTask() {
+		return this.Task;
+	}
+
+	public void setLogTime(Date logTime) {
+		this.logTime = logTime;
+	}
+
+	public void setDescription(String Description) {
+		this.Description = Description;
+	}
+
+	public void setTask(Integer Task) {
+		this.Task = Task;
+	}
+
+	public String toString() {
+		return "Tasklog(logTime=" + this.getLogTime() + ", Description=" + this.getDescription() + ", Task=" + this.getTask() + ")";
+	}
+
+	protected boolean canEqual(final Object other) {
+		return other instanceof Tasklog;
+	}
+
 }

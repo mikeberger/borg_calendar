@@ -22,53 +22,119 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 
+import java.util.Objects;
 
 
 /**
- * Link entity. A Link represents an association between an Entity (Appointment, Project, Task, Address) and 
+ * Link entity. A Link represents an association between an Entity (Appointment, Project, Task, Address) and
  * another Entity, a URL, or a File
  */
-@XmlRootElement(name="Link")
+@XmlRootElement(name = "Link")
 @XmlAccessorType(XmlAccessType.NONE)
-@Data
-@EqualsAndHashCode(callSuper=true)
 public class Link extends KeyedEntity<Link> {
 
-	
-	private static final long serialVersionUID = 1476303921088473573L;
-	
-	/** The key of the owning KeyedEntity. */
-	@XmlElement(name="OwnerKey")
-	private Integer ownerKey;
-	
-	/** The type of the KeyedEntity - mapped in LinkModel.java  */
-	@XmlElement(name="OwnerType")
-	private String ownerType;
-	
-	/** The identifier of the link target - i.e. an entity id, file path, or url */
-	@XmlElement(name="Path")
-	private String path;
-	
-	/** The link type - see LinkModel.LinkType. */
-	@XmlElement(name="LinkType")
-	private String linkType;
-	
-	/* (non-Javadoc)
-	 * @see net.sf.borg.model.entity.KeyedEntity#clone()
-	 */
-	@Override
-	protected Link clone() {
-		Link dst = new Link();
-		dst.setKey( getKey());
-		dst.setLinkType(getLinkType());
-		dst.setOwnerKey( getOwnerKey() );
-		dst.setOwnerType( getOwnerType() );
-		dst.setPath( getPath() );
-		return(dst);
-	}
-	
-	
+
+    private static final long serialVersionUID = 1476303921088473573L;
+
+    /**
+     * The key of the owning KeyedEntity.
+     */
+    @XmlElement(name = "OwnerKey")
+    private Integer ownerKey;
+
+    /**
+     * The type of the KeyedEntity - mapped in LinkModel.java
+     */
+    @XmlElement(name = "OwnerType")
+    private String ownerType;
+
+    /**
+     * The identifier of the link target - i.e. an entity id, file path, or url
+     */
+    @XmlElement(name = "Path")
+    private String path;
+
+    /**
+     * The link type - see LinkModel.LinkType.
+     */
+    @XmlElement(name = "LinkType")
+    private String linkType;
+
+    public Link() {
+    }
+
+    /* (non-Javadoc)
+     * @see net.sf.borg.model.entity.KeyedEntity#clone()
+     */
+    @Override
+    protected Link clone() {
+        Link dst = new Link();
+        dst.setKey(getKey());
+        dst.setLinkType(getLinkType());
+        dst.setOwnerKey(getOwnerKey());
+        dst.setOwnerType(getOwnerType());
+        dst.setPath(getPath());
+        return (dst);
+    }
+
+
+    public Integer getOwnerKey() {
+        return this.ownerKey;
+    }
+
+    public String getOwnerType() {
+        return this.ownerType;
+    }
+
+    public String getPath() {
+        return this.path;
+    }
+
+    public String getLinkType() {
+        return this.linkType;
+    }
+
+    public void setOwnerKey(Integer ownerKey) {
+        this.ownerKey = ownerKey;
+    }
+
+    public void setOwnerType(String ownerType) {
+        this.ownerType = ownerType;
+    }
+
+    public void setPath(String path) {
+        this.path = path;
+    }
+
+    public void setLinkType(String linkType) {
+        this.linkType = linkType;
+    }
+
+    public String toString() {
+        return "Link(ownerKey=" + this.getOwnerKey() + ", ownerType=" + this.getOwnerType() + ", path=" + this.getPath() + ", linkType=" + this.getLinkType() + ")";
+    }
+
+    protected boolean canEqual(final Object other) {
+        return other instanceof Link;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+
+        Link link = (Link) o;
+        return Objects.equals(ownerKey, link.ownerKey) && Objects.equals(ownerType, link.ownerType) && Objects.equals(path, link.path) && Objects.equals(linkType, link.linkType);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = super.hashCode();
+        result = 31 * result + Objects.hashCode(ownerKey);
+        result = 31 * result + Objects.hashCode(ownerType);
+        result = 31 * result + Objects.hashCode(path);
+        result = 31 * result + Objects.hashCode(linkType);
+        return result;
+    }
 }

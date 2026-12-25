@@ -19,20 +19,93 @@ Copyright 2003 by Mike Berger
  */
 package net.sf.borg.ui;
 
-import lombok.Data;
 import net.sf.borg.common.PrefName;
 import net.sf.borg.common.Prefs;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Objects;
 
 /**
  * ViewSize contains the data associated with a windows's position, size, and
  * maximization state It also contains the logic to convert this data to and
  * from a String so that it can be stored.
  */
-@Data
 class ViewSize {
+
+	public ViewSize() {
+	}
+
+	public int getHeight() {
+		return this.height;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+
+		ViewSize viewSize = (ViewSize) o;
+		return getHeight() == viewSize.getHeight() && getWidth() == viewSize.getWidth() && getX() == viewSize.getX() && getY() == viewSize.getY() && isMaximized() == viewSize.isMaximized() && getDock() == viewSize.getDock();
+	}
+
+	@Override
+	public int hashCode() {
+		int result = getHeight();
+		result = 31 * result + getWidth();
+		result = 31 * result + getX();
+		result = 31 * result + getY();
+		result = 31 * result + Boolean.hashCode(isMaximized());
+		result = 31 * result + Objects.hashCode(getDock());
+		return result;
+	}
+
+	public int getWidth() {
+		return this.width;
+	}
+
+	public int getX() {
+		return this.x;
+	}
+
+	public int getY() {
+		return this.y;
+	}
+
+	public boolean isMaximized() {
+		return this.maximized;
+	}
+
+	public DockType getDock() {
+		return this.dock;
+	}
+
+	public void setHeight(int height) {
+		this.height = height;
+	}
+
+	public void setWidth(int width) {
+		this.width = width;
+	}
+
+	public void setX(int x) {
+		this.x = x;
+	}
+
+	public void setY(int y) {
+		this.y = y;
+	}
+
+	public void setMaximized(boolean maximized) {
+		this.maximized = maximized;
+	}
+
+	public void setDock(DockType dock) {
+		this.dock = dock;
+	}
+
+	protected boolean canEqual(final Object other) {
+		return other instanceof ViewSize;
+	}
 
 	/**
 	 * DockType stores the various dock statuses for a view - always DOCK, always
@@ -44,7 +117,7 @@ class ViewSize {
 
 	/**
 	 * store the views size and position.
-	 * 
+	 *
 	 * @param resize true if the window is being resized
 	 */
 	static private void recordSize(JFrame c, PrefName pn, boolean resize) {
@@ -86,7 +159,7 @@ class ViewSize {
 	 * Sets the window size and position from the stored preference and then sets up
 	 * listeners to store any updates to the window size and position based on user
 	 * actions.
-	 * 
+	 *
 	 * @param pname the preference name
 	 * @return the ViewSize object, which may be of use to the caller
 	 */
@@ -113,10 +186,10 @@ class ViewSize {
 				break;
 			}
 		}
-		
-		if( isOffscreen )
-		{
-			x = 0; y = 0;
+
+		if (isOffscreen) {
+			x = 0;
+			y = 0;
 		}
 
 		frame.setBounds(new Rectangle(x, y, w, h));
@@ -146,9 +219,8 @@ class ViewSize {
 
 	/**
 	 * creates a ViewSize instance From a string.
-	 * 
+	 *
 	 * @param s the string
-	 * 
 	 * @return the ViewSize instance
 	 */
 	static public ViewSize fromString(String s) {
@@ -182,7 +254,7 @@ class ViewSize {
 
 	/**
 	 * get the ViewSize data in a string
-	 * 
+	 *
 	 * @return the string
 	 */
 	@Override

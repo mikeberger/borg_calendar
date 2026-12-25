@@ -21,22 +21,19 @@ package net.sf.borg.model.entity;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 import net.sf.borg.common.Errmsg;
 import net.sf.borg.common.PrefName;
 import net.sf.borg.common.Prefs;
 import net.sf.borg.model.TaskModel;
 
 import java.util.Date;
+import java.util.Objects;
 
 /**
  * Subtask entity
  */
 @XmlRootElement(name = "Subtask")
 @XmlAccessorType(XmlAccessType.FIELD)
-@Data
-@EqualsAndHashCode(callSuper = true, exclude = {"lastMod","createTime"})
 public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, SyncableEntity {
 
 	private static final long serialVersionUID = -5794908342032518360L;
@@ -54,9 +51,37 @@ public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, Syn
 	// cached task description
 	private String taskDesc = null;
 
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+		if (!super.equals(o)) return false;
+
+		Subtask subtask = (Subtask) o;
+		return Objects.equals(getStartDate(), subtask.getStartDate()) && Objects.equals(getCloseDate(), subtask.getCloseDate()) && Objects.equals(getDueDate(), subtask.getDueDate()) && Objects.equals(getDescription(), subtask.getDescription()) && Objects.equals(getTask(), subtask.getTask()) && Objects.equals(getCreateTime(), subtask.getCreateTime()) && Objects.equals(getLastMod(), subtask.getLastMod()) && Objects.equals(getUid(), subtask.getUid()) && Objects.equals(getUrl(), subtask.getUrl()) && Objects.equals(getTaskDesc(), subtask.getTaskDesc());
+	}
+
+	@Override
+	public int hashCode() {
+		int result = super.hashCode();
+		result = 31 * result + Objects.hashCode(getStartDate());
+		result = 31 * result + Objects.hashCode(getCloseDate());
+		result = 31 * result + Objects.hashCode(getDueDate());
+		result = 31 * result + Objects.hashCode(getDescription());
+		result = 31 * result + Objects.hashCode(getTask());
+		result = 31 * result + Objects.hashCode(getCreateTime());
+		result = 31 * result + Objects.hashCode(getLastMod());
+		result = 31 * result + Objects.hashCode(getUid());
+		result = 31 * result + Objects.hashCode(getUrl());
+		result = 31 * result + Objects.hashCode(getTaskDesc());
+		return result;
+	}
+
+	public Subtask() {
+	}
+
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see net.sf.borg.model.entity.KeyedEntity#clone()
 	 */
 	@Override
@@ -77,7 +102,7 @@ public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, Syn
 
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see net.sf.borg.model.entity.CalendarEntity#getColor()
 	 */
 	@Override
@@ -87,7 +112,7 @@ public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, Syn
 
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see net.sf.borg.model.entity.CalendarEntity#getDate()
 	 */
 	@Override
@@ -97,7 +122,7 @@ public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, Syn
 
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see net.sf.borg.model.entity.CalendarEntity#getDuration()
 	 */
 	@Override
@@ -107,7 +132,7 @@ public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, Syn
 
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see net.sf.borg.model.entity.CalendarEntity#getNextTodo()
 	 */
 	@Override
@@ -117,7 +142,7 @@ public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, Syn
 
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see net.sf.borg.model.entity.CalendarEntity#getText()
 	 */
 	@Override
@@ -149,7 +174,7 @@ public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, Syn
 
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see net.sf.borg.model.entity.CalendarEntity#getTodo()
 	 */
 	@Override
@@ -166,7 +191,7 @@ public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, Syn
 	public boolean isPrivate() {
 		return false;
 	}
-	
+
 	@Override
 	public ObjectType getObjectType() {
 		return ObjectType.SUBTASK;
@@ -181,4 +206,93 @@ public class Subtask extends KeyedEntity<Subtask> implements CalendarEntity, Syn
 	public String getBody() {
 		return getDescription();
 	}
+
+	public Date getStartDate() {
+		return this.StartDate;
+	}
+
+	public Date getCloseDate() {
+		return this.CloseDate;
+	}
+
+	public Date getDueDate() {
+		return this.DueDate;
+	}
+
+	public String getDescription() {
+		return this.Description;
+	}
+
+	public Integer getTask() {
+		return this.Task;
+	}
+
+	public Date getCreateTime() {
+		return this.createTime;
+	}
+
+	public Date getLastMod() {
+		return this.lastMod;
+	}
+
+	public String getUid() {
+		return this.uid;
+	}
+
+	public String getUrl() {
+		return this.url;
+	}
+
+	public String getTaskDesc() {
+		return this.taskDesc;
+	}
+
+	public void setStartDate(Date StartDate) {
+		this.StartDate = StartDate;
+	}
+
+	public void setCloseDate(Date CloseDate) {
+		this.CloseDate = CloseDate;
+	}
+
+	public void setDueDate(Date DueDate) {
+		this.DueDate = DueDate;
+	}
+
+	public void setDescription(String Description) {
+		this.Description = Description;
+	}
+
+	public void setTask(Integer Task) {
+		this.Task = Task;
+	}
+
+	public void setCreateTime(Date createTime) {
+		this.createTime = createTime;
+	}
+
+	public void setLastMod(Date lastMod) {
+		this.lastMod = lastMod;
+	}
+
+	public void setUid(String uid) {
+		this.uid = uid;
+	}
+
+	public void setUrl(String url) {
+		this.url = url;
+	}
+
+	public void setTaskDesc(String taskDesc) {
+		this.taskDesc = taskDesc;
+	}
+
+	public String toString() {
+		return "Subtask(StartDate=" + this.getStartDate() + ", CloseDate=" + this.getCloseDate() + ", DueDate=" + this.getDueDate() + ", Description=" + this.getDescription() + ", Task=" + this.getTask() + ", createTime=" + this.getCreateTime() + ", lastMod=" + this.getLastMod() + ", uid=" + this.getUid() + ", url=" + this.getUrl() + ", taskDesc=" + this.getTaskDesc() + ")";
+	}
+
+	protected boolean canEqual(final Object other) {
+		return other instanceof Subtask;
+	}
+
 }

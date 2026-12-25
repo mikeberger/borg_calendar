@@ -19,22 +19,78 @@
 package net.sf.borg.model.undo;
 
 
-import lombok.Data;
+import java.util.Objects;
 
 /**
  * Abstract base class for holding a single item of work that can be undone.
  */
-@Data
 public abstract class UndoItem<T> {
 
-	/** The description of the event that can be undone. */
+	/**
+	 * The description of the event that can be undone.
+	 */
 	private String description;
 
-	/** The action that was taken. */
+	/**
+	 * The action that was taken.
+	 */
 	protected ActionType action;
 
-	/** the KeyedEntity that can be undone */
+	/**
+	 * the KeyedEntity that can be undone
+	 */
 	protected T item;
+
+	public UndoItem() {
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+
+		UndoItem<?> undoItem = (UndoItem<?>) o;
+		return Objects.equals(getDescription(), undoItem.getDescription()) && getAction() == undoItem.getAction() && Objects.equals(getItem(), undoItem.getItem());
+	}
+
+	@Override
+	public int hashCode() {
+		int result = Objects.hashCode(getDescription());
+		result = 31 * result + Objects.hashCode(getAction());
+		result = 31 * result + Objects.hashCode(getItem());
+		return result;
+	}
+
+	public String getDescription() {
+		return this.description;
+	}
+
+	public ActionType getAction() {
+		return this.action;
+	}
+
+	public T getItem() {
+		return this.item;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public void setAction(ActionType action) {
+		this.action = action;
+	}
+
+	public void setItem(T item) {
+		this.item = item;
+	}
+
+	protected boolean canEqual(final Object other) {
+		return other instanceof UndoItem;
+	}
+
+	public String toString() {
+		return "UndoItem(description=" + this.getDescription() + ", action=" + this.getAction() + ", item=" + this.getItem() + ")";
+	}
 
 	/**
 	 * actions that can be applied to an item that need to be undone
@@ -48,7 +104,6 @@ public abstract class UndoItem<T> {
 	 * execute the undo action on the item.
 	 */
 	public abstract void executeUndo() throws Exception;
-
 
 
 }

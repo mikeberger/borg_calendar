@@ -9,24 +9,26 @@ package net.sf.borg.model.entity;
  */
 
 public interface EncryptableEntity {
-	
-	
-	/**
-	 * decrypt the entity. This will use the password to get the borg encryption
-	 * key from the keystore and then will decrypt those fields in the entity that are encrypted.
-	 * the entity encrypted flag will be set to false.
-	 * @param password the keystore password
-	 * @throws Exception
-	 */
+
+
+    /**
+     * decrypt the entity. This will use the password to get the borg encryption
+     * key from the keystore and then will decrypt those fields in the entity that are encrypted.
+     * the entity encrypted flag will be set to false.
+     *
+     * @param password the keystore password
+     * @throws Exception
+     */
     void decrypt(String password) throws Exception;
-	
-	/**
-	 * encrypt the entity. This will use the password to get the borg encryption
-	 * key from the keystore and then will encrypt those fields in the entity that are encryptable.
-	 * the entity encrypted flag will be set to true.
-	 * @param password the keystore password
-	 * @throws Exception
-	 */
+
+    /**
+     * encrypt the entity. This will use the password to get the borg encryption
+     * key from the keystore and then will encrypt those fields in the entity that are encryptable.
+     * the entity encrypted flag will be set to true.
+     *
+     * @param password the keystore password
+     * @throws Exception
+     */
     void encrypt(String password) throws Exception;
 
 

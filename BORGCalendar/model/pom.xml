@@ -10,10 +10,6 @@
 	<artifactId>model</artifactId>
 	<dependencies>
 		<dependency>
-			<groupId>org.projectlombok</groupId>
-			<artifactId>lombok</artifactId>
-		</dependency>
-		<dependency>
 			<groupId>BORGCalendar</groupId>
 			<artifactId>common</artifactId>
 		</dependency>

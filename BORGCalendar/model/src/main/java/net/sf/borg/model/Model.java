@@ -26,13 +26,13 @@ Copyright 2003 by Mike Berger
 
 package net.sf.borg.model;
 
-import lombok.Data;
 import net.sf.borg.model.Model.ChangeEvent.ChangeAction;
 
 import java.io.InputStream;
 import java.io.Writer;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -48,8 +48,51 @@ public abstract class Model {
 	/**
 	 * The Class ChangeEvent.
 	 */
-	@Data
 	public static class ChangeEvent {
+
+		public ChangeAction getAction() {
+			return this.action;
+		}
+
+		public Object getObject() {
+			return this.object;
+		}
+
+		public Model getModel() {
+			return this.model;
+		}
+
+		public void setAction(ChangeAction action) {
+			this.action = action;
+		}
+
+		public void setModel(Model model) {
+			this.model = model;
+		}
+
+		protected boolean canEqual(final Object other) {
+			return other instanceof ChangeEvent;
+		}
+
+		public String toString() {
+			return "Model.ChangeEvent(action=" + this.getAction() + ", object=" + this.getObject() + ", model=" + this.getModel() + ")";
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			if (o == null || getClass() != o.getClass()) return false;
+
+			ChangeEvent that = (ChangeEvent) o;
+			return getAction() == that.getAction() && Objects.equals(getObject(), that.getObject()) && Objects.equals(getModel(), that.getModel());
+		}
+
+		@Override
+		public int hashCode() {
+			int result = Objects.hashCode(getAction());
+			result = 31 * result + Objects.hashCode(getObject());
+			result = 31 * result + Objects.hashCode(getModel());
+			return result;
+		}
 
 		/**
 		 * Enum to hold actions that can happen to an object
@@ -84,7 +127,7 @@ public abstract class Model {
 
 	/**
 	 * get a list of all instantiated models
-	 * 
+	 *
 	 * @return list of models
 	 */
 	public static Set<Model> getExistingModels() {
@@ -109,7 +152,7 @@ public abstract class Model {
 
 	/**
 	 * Listener for a Model.
-	 * 
+	 *
 	 */
 	public interface Listener {
 
@@ -136,13 +179,13 @@ public abstract class Model {
 
 	/**
 	 * Adds a listener.
-	 * 
+	 *
 	 * @param listener the listener
 	 */
 	public void addListener(Listener listener) {
 		listeners.add(listener);
 	}
-	
+
 	public void addUnblockableListener(Listener listener) {
 		unBlockableListeners.add(listener);
 	}
@@ -164,15 +207,15 @@ public abstract class Model {
 
 		if (log.isLoggable(Level.FINE))
 			log.fine("Sending ChangeEvent[" + event.toString());
-		
+
 		for (int i = 0; i < unBlockableListeners.size(); i++) {
 			Listener v = unBlockableListeners.get(i);
 			v.update(event);
 			if (log.isLoggable(Level.FINE))
 				log.fine("...To Listener: " + v);
 		}
-		
-    	if( !notify_listeners ) return;
+
+		if (!notify_listeners) return;
 
 		event.model = this;
 		for (int i = 0; i < listeners.size(); i++) {
@@ -181,8 +224,8 @@ public abstract class Model {
 			if (log.isLoggable(Level.FINE))
 				log.fine("...To Listener: " + v);
 		}
-			
-	
+
+
 	}
 
 	/**
@@ -194,7 +237,7 @@ public abstract class Model {
 
 	/**
 	 * Removes a listener.
-	 * 
+	 *
 	 * @param listener the listener
 	 */
 	public void removeListener(Listener listener) {
@@ -212,7 +255,7 @@ public abstract class Model {
 
 	/**
 	 * Export the models data to XML
-	 * 
+	 *
 	 * @param fw - writer to write the XML to
 	 * @throws Exception
 	 */
@@ -220,7 +263,7 @@ public abstract class Model {
 
 	/**
 	 * Import model data from XML
-	 * 
+	 *
 	 * @param is input stream containing XML
 	 * @throws Exception
 	 */
@@ -228,14 +271,14 @@ public abstract class Model {
 
 	/**
 	 * get the root XML element name for this model's XML representation
-	 * 
+	 *
 	 * @return the XML root element name
 	 */
 	public abstract String getExportName();
 
 	/**
 	 * return user readable information about the model
-	 * 
+	 *
 	 * @return user readable information String
 	 */
 	public abstract String getInfo() throws Exception;

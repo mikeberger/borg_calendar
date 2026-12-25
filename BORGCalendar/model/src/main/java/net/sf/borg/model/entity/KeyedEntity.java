@@ -27,41 +27,68 @@ package net.sf.borg.model.entity;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
-import lombok.Data;
 
 import java.io.Serializable;
 
 /**
  * Abstract base class for all Entities that are keyed by a simple integer key
- * 
+ *
  */
 @XmlAccessorType(XmlAccessType.NONE)
-@Data
-public abstract class KeyedEntity<T> implements Serializable
-{
-    
+public abstract class KeyedEntity<T> implements Serializable {
+
     private static final long serialVersionUID = 1L;
-    
-	@XmlElement(name="KEY")
+
+    @XmlElement(name = "KEY")
     private int key = -1;
-        
-    
+
+    public KeyedEntity() {
+    }
+
+
     /**
      * Copy the entity
-     * 
+     *
      * @return a copy
      */
-    public T copy()
-    {
-    	return clone();
+    public T copy() {
+        return clone();
     }
-    
+
     /* (non-Javadoc)
      * @see java.lang.Object#clone()
      */
     @Override
-    protected T clone(){
-    	throw new UnsupportedOperationException();
+    protected T clone() {
+        throw new UnsupportedOperationException();
     }
-    
+
+    public int getKey() {
+        return this.key;
+    }
+
+    public void setKey(int key) {
+        this.key = key;
+    }
+
+    protected boolean canEqual(final Object other) {
+        return other instanceof KeyedEntity;
+    }
+
+    public String toString() {
+        return "KeyedEntity(key=" + this.getKey() + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+
+        KeyedEntity<?> that = (KeyedEntity<?>) o;
+        return key == that.key;
+    }
+
+    @Override
+    public int hashCode() {
+        return key;
+    }
 }

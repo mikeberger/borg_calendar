@@ -25,7 +25,6 @@ import jakarta.xml.bind.Unmarshaller;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
-import lombok.Data;
 import net.sf.borg.common.Errmsg;
 import net.sf.borg.common.PrefName;
 import net.sf.borg.common.Prefs;
@@ -38,6 +37,7 @@ import java.io.StringWriter;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 @XmlRootElement(name = "Theme")
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -46,7 +46,6 @@ import java.util.Map;
  * class also manages the persistence of Themes in the database and keeps a
  * cache of Theme objects Themes are persisted as options in the OPTIONS table
  */
-@Data
 public class Theme {
 
 	static public final String COLOR1 = "color1";
@@ -73,6 +72,228 @@ public class Theme {
 
 	static {
 		new OptionListener();
+	}
+
+	public Theme() {
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+
+		Theme theme = (Theme) o;
+		return getBirthdayTextColor() == theme.getBirthdayTextColor() && getDefaultBg() == theme.getDefaultBg() && getDefaultFg() == theme.getDefaultFg() && getHalfdayBg() == theme.getHalfdayBg() && getHolidayBg() == theme.getHolidayBg() && getHolidayTextColor() == theme.getHolidayTextColor() && getReminderBg() == theme.getReminderBg() && getStripeBg() == theme.getStripeBg() && getTaskTextColor() == theme.getTaskTextColor() && getTextColor1() == theme.getTextColor1() && getTextColor2() == theme.getTextColor2() && getTextColor3() == theme.getTextColor3() && getTextColor4() == theme.getTextColor4() && getTextColor5() == theme.getTextColor5() && getTodayBg() == theme.getTodayBg() && getVacationBg() == theme.getVacationBg() && getWeekdayBg() == theme.getWeekdayBg() && getWeekendBg() == theme.getWeekendBg() && getTrayIconBg() == theme.getTrayIconBg() && getTrayIconFg() == theme.getTrayIconFg() && isPills() == theme.isPills() && Objects.equals(getName(), theme.getName());
+	}
+
+	@Override
+	public int hashCode() {
+		int result = getBirthdayTextColor();
+		result = 31 * result + getDefaultBg();
+		result = 31 * result + getDefaultFg();
+		result = 31 * result + getHalfdayBg();
+		result = 31 * result + getHolidayBg();
+		result = 31 * result + getHolidayTextColor();
+		result = 31 * result + Objects.hashCode(getName());
+		result = 31 * result + getReminderBg();
+		result = 31 * result + getStripeBg();
+		result = 31 * result + getTaskTextColor();
+		result = 31 * result + getTextColor1();
+		result = 31 * result + getTextColor2();
+		result = 31 * result + getTextColor3();
+		result = 31 * result + getTextColor4();
+		result = 31 * result + getTextColor5();
+		result = 31 * result + getTodayBg();
+		result = 31 * result + getVacationBg();
+		result = 31 * result + getWeekdayBg();
+		result = 31 * result + getWeekendBg();
+		result = 31 * result + getTrayIconBg();
+		result = 31 * result + getTrayIconFg();
+		result = 31 * result + Boolean.hashCode(isPills());
+		return result;
+	}
+
+	public int getBirthdayTextColor() {
+		return this.birthdayTextColor;
+	}
+
+	public int getDefaultBg() {
+		return this.defaultBg;
+	}
+
+	public int getDefaultFg() {
+		return this.defaultFg;
+	}
+
+	public int getHalfdayBg() {
+		return this.halfdayBg;
+	}
+
+	public int getHolidayBg() {
+		return this.holidayBg;
+	}
+
+	public int getHolidayTextColor() {
+		return this.holidayTextColor;
+	}
+
+	public String getName() {
+		return this.name;
+	}
+
+	public int getReminderBg() {
+		return this.reminderBg;
+	}
+
+	public int getStripeBg() {
+		return this.stripeBg;
+	}
+
+	public int getTaskTextColor() {
+		return this.taskTextColor;
+	}
+
+	public int getTextColor1() {
+		return this.textColor1;
+	}
+
+	public int getTextColor2() {
+		return this.textColor2;
+	}
+
+	public int getTextColor3() {
+		return this.textColor3;
+	}
+
+	public int getTextColor4() {
+		return this.textColor4;
+	}
+
+	public int getTextColor5() {
+		return this.textColor5;
+	}
+
+	public int getTodayBg() {
+		return this.todayBg;
+	}
+
+	public int getVacationBg() {
+		return this.vacationBg;
+	}
+
+	public int getWeekdayBg() {
+		return this.weekdayBg;
+	}
+
+	public int getWeekendBg() {
+		return this.weekendBg;
+	}
+
+	public int getTrayIconBg() {
+		return this.trayIconBg;
+	}
+
+	public int getTrayIconFg() {
+		return this.trayIconFg;
+	}
+
+	public boolean isPills() {
+		return this.pills;
+	}
+
+	public void setBirthdayTextColor(int birthdayTextColor) {
+		this.birthdayTextColor = birthdayTextColor;
+	}
+
+	public void setDefaultBg(int defaultBg) {
+		this.defaultBg = defaultBg;
+	}
+
+	public void setDefaultFg(int defaultFg) {
+		this.defaultFg = defaultFg;
+	}
+
+	public void setHalfdayBg(int halfdayBg) {
+		this.halfdayBg = halfdayBg;
+	}
+
+	public void setHolidayBg(int holidayBg) {
+		this.holidayBg = holidayBg;
+	}
+
+	public void setHolidayTextColor(int holidayTextColor) {
+		this.holidayTextColor = holidayTextColor;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setReminderBg(int reminderBg) {
+		this.reminderBg = reminderBg;
+	}
+
+	public void setStripeBg(int stripeBg) {
+		this.stripeBg = stripeBg;
+	}
+
+	public void setTaskTextColor(int taskTextColor) {
+		this.taskTextColor = taskTextColor;
+	}
+
+	public void setTextColor1(int textColor1) {
+		this.textColor1 = textColor1;
+	}
+
+	public void setTextColor2(int textColor2) {
+		this.textColor2 = textColor2;
+	}
+
+	public void setTextColor3(int textColor3) {
+		this.textColor3 = textColor3;
+	}
+
+	public void setTextColor4(int textColor4) {
+		this.textColor4 = textColor4;
+	}
+
+	public void setTextColor5(int textColor5) {
+		this.textColor5 = textColor5;
+	}
+
+	public void setTodayBg(int todayBg) {
+		this.todayBg = todayBg;
+	}
+
+	public void setVacationBg(int vacationBg) {
+		this.vacationBg = vacationBg;
+	}
+
+	public void setWeekdayBg(int weekdayBg) {
+		this.weekdayBg = weekdayBg;
+	}
+
+	public void setWeekendBg(int weekendBg) {
+		this.weekendBg = weekendBg;
+	}
+
+	public void setTrayIconBg(int trayIconBg) {
+		this.trayIconBg = trayIconBg;
+	}
+
+	public void setTrayIconFg(int trayIconFg) {
+		this.trayIconFg = trayIconFg;
+	}
+
+	public void setPills(boolean pills) {
+		this.pills = pills;
+	}
+
+	protected boolean canEqual(final Object other) {
+		return other instanceof Theme;
+	}
+
+	public String toString() {
+		return "Theme(birthdayTextColor=" + this.getBirthdayTextColor() + ", defaultBg=" + this.getDefaultBg() + ", defaultFg=" + this.getDefaultFg() + ", halfdayBg=" + this.getHalfdayBg() + ", holidayBg=" + this.getHolidayBg() + ", holidayTextColor=" + this.getHolidayTextColor() + ", name=" + this.getName() + ", reminderBg=" + this.getReminderBg() + ", stripeBg=" + this.getStripeBg() + ", taskTextColor=" + this.getTaskTextColor() + ", textColor1=" + this.getTextColor1() + ", textColor2=" + this.getTextColor2() + ", textColor3=" + this.getTextColor3() + ", textColor4=" + this.getTextColor4() + ", textColor5=" + this.getTextColor5() + ", todayBg=" + this.getTodayBg() + ", vacationBg=" + this.getVacationBg() + ", weekdayBg=" + this.getWeekdayBg() + ", weekendBg=" + this.getWeekendBg() + ", trayIconBg=" + this.getTrayIconBg() + ", trayIconFg=" + this.getTrayIconFg() + ", pills=" + this.isPills() + ")";
 	}
 
 	/**
@@ -134,7 +355,7 @@ public class Theme {
 
 	/**
 	 * delete a theme by name
-	 * 
+	 *
 	 * @param name the Theme name
 	 * @throws Exception
 	 */
@@ -181,7 +402,7 @@ public class Theme {
 
 	/**
 	 * map the theme name to a persistence key for a theme
-	 * 
+	 *
 	 * @param name - the name
 	 * @return - the persistence key
 	 */
@@ -191,7 +412,7 @@ public class Theme {
 
 	/**
 	 * find a Theme by name
-	 * 
+	 *
 	 * @param name the Theme name
 	 * @return the Theme or null
 	 */
@@ -287,7 +508,7 @@ public class Theme {
 
 	/**
 	 * Set a theme to be the active theme
-	 * 
+	 *
 	 * @param t the Theme
 	 * @throws Warning
 	 * @throws Exception
@@ -330,7 +551,7 @@ public class Theme {
 
 	/**
 	 * save the current theme in the database
-	 * 
+	 *
 	 * @throws Warning
 	 * @throws Exception
 	 */
@@ -379,8 +600,7 @@ public class Theme {
 			t.trayIconFg = -3355444;
 			t.pills = true;
 			return t;
-		}
-		else if( DEFAULT_BLACK_THEME_NAME.equals(name)) {
+		} else if (DEFAULT_BLACK_THEME_NAME.equals(name)) {
 			Theme t = new Theme();
 			t.birthdayTextColor = -13395457;
 			t.defaultBg = 0;
@@ -405,7 +625,7 @@ public class Theme {
 			t.pills = true;
 			return t;
 		}
-		
+
 		return new Theme();
 
 	}

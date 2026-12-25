@@ -50,7 +50,6 @@ Lists of 56 third-party dependencies.
      (New BSD License) Hamcrest Core (org.hamcrest:hamcrest-core:1.3 - https://github.com/hamcrest/JavaHamcrest/hamcrest-core)
      (iCal4j - License) ical4j (org.mnode.ical4j:ical4j:2.2.5 - http://ical4j.github.io)
      (iCal4j - License) ical4j-vcard (org.mnode.ical4j:ical4j-vcard:1.0.1 - http://ical4j.github.io)
-     (The MIT License) Project Lombok (org.projectlombok:lombok:1.18.38 - https://projectlombok.org)
      (MIT License) JCL 1.1.1 implemented over SLF4J (org.slf4j:jcl-over-slf4j:1.7.14 - http://www.slf4j.org)
      (MIT License) SLF4J API Module (org.slf4j:slf4j-api:1.7.25 - http://www.slf4j.org)
      (BSD 3-clause) ThreeTen backport (org.threeten:threetenbp:1.3.6 - https://www.threeten.org/threetenbp)

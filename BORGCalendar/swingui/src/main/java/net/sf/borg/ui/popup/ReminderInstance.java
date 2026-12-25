@@ -19,18 +19,18 @@
  */
 package net.sf.borg.ui.popup;
 
-import lombok.Data;
 import net.sf.borg.common.Resource;
 import net.sf.borg.model.ReminderTimes;
 
+import java.util.Arrays;
 import java.util.Date;
+import java.util.Objects;
 
 /**
  * holds an instance of a reminder message. Keeps track of which reminder times
  * have been shown for this reminder message. Is not aware of the actual UI used
  * to display the reminder.
  */
-@Data
 abstract public class ReminderInstance {
 
 	/**
@@ -38,13 +38,32 @@ abstract public class ReminderInstance {
 	 */
 	private boolean hidden = false;
 
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+
+		ReminderInstance that = (ReminderInstance) o;
+		return isHidden() == that.isHidden() && isShown() == that.isShown() && Objects.equals(getInstanceTime(), that.getInstanceTime()) && Arrays.equals(getRemindersShown(), that.getRemindersShown());
+	}
+
+	@Override
+	public int hashCode() {
+		int result = Boolean.hashCode(isHidden());
+		result = 31 * result + Objects.hashCode(getInstanceTime());
+		result = 31 * result + Arrays.hashCode(getRemindersShown());
+		result = 31 * result + Boolean.hashCode(isShown());
+		return result;
+	}
+
 	// the instance time - this is the time when this instance occurs. this
 	// will be
 	// different from the entity time if this instance is a repeat of an
 	// appointment
 	private Date instanceTime;
 
-	/** The reminders shown flags - tracks which reminder times have been shown */
+	/**
+	 * The reminders shown flags - tracks which reminder times have been shown
+	 */
 	private char[] remindersShown;
 
 	/**
@@ -63,10 +82,10 @@ abstract public class ReminderInstance {
 		}
 
 	}
-	
+
 	/**
 	 * calculate the to go message for a reminder instance
-	 * 
+	 *
 	 * @return the to go message or null if should not be shown
 	 */
 	public String calculateToGoMessage() {
@@ -127,23 +146,24 @@ abstract public class ReminderInstance {
 		return message;
 
 	}
-	
+
 	/**
 	 * if the reminder instance is a todo, then mark it as done/complete
 	 */
 	abstract public void do_todo(boolean delete);
-	
+
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see java.lang.Object#equals(java.lang.Object)
 	 */
+
 	/**
 	 * determine if a reminder is ready to be popped up and return the number of
 	 * the reminder that is ready
-	 * 
+	 *
 	 * @return the reminder number or -1 if not ready for a new popup
-	 * 
+	 *
 	 */
 	final public int dueForPopup() {
 
@@ -160,41 +180,35 @@ abstract public class ReminderInstance {
 		// not due for popup
 		return -1;
 	}
-	
-	
-	@Override
-	abstract public boolean equals(Object obj);
-	
+
 
 	/**
 	 * get the index of the active reminder for this instance - i.e. latest one
 	 * passed
-	 * 
+	 *
 	 * @return index of reminder or -1 if none
 	 */
 	abstract public int getCurrentReminder();
 
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see java.lang.Object#hashCode()
 	 */
+
 	/**
 	 * get the text for the reminder
+	 *
 	 * @return the reminder text
 	 */
 	abstract public String getText();
 
 
-	@Override
-	abstract public int hashCode();
-
-	
 	/**
 	 * return true if the reminder is a note (is untimed)
 	 */
 	abstract public boolean isNote();
-	
+
 
 	/**
 	 * return true if the reminder is a todo - either an appointment todo or another type of todo, such as a task
@@ -203,24 +217,24 @@ abstract public class ReminderInstance {
 
 	/**
 	 * mark a reminder time as shown
-	 * 
-	 * @param reminderNumber
-	 *            the reminder time index
+	 *
+	 * @param reminderNumber the reminder time index
 	 */
 	final public void markAsShown(int reminderNumber) {
 		getRemindersShown()[reminderNumber] = 'Y';
 	}
-	
+
 
 	public int minutesToGo() {
 		return (int) ((getInstanceTime().getTime() / (60 * 1000) - new Date()
 				.getTime()
 				/ (60 * 1000)));
 	}
-	
-	
+
+
 	/**
 	 * reload the model entity from the db and check if it has changed.
+	 *
 	 * @return true if the entity has changed in a way that affects reminders
 	 */
 	abstract public boolean reloadAndCheckForChanges();
@@ -229,9 +243,44 @@ abstract public class ReminderInstance {
 	/**
 	 * determine if an appointment popup should be shown for an appointment that
 	 * doesn't yet have a popup associated with it
-	 * 
+	 *
 	 * @return true, if successful
 	 */
 	abstract public boolean shouldBeShown();
 
+	public boolean isHidden() {
+		return this.hidden;
+	}
+
+	public Date getInstanceTime() {
+		return this.instanceTime;
+	}
+
+	public char[] getRemindersShown() {
+		return this.remindersShown;
+	}
+
+	public boolean isShown() {
+		return this.shown;
+	}
+
+	public void setHidden(boolean hidden) {
+		this.hidden = hidden;
+	}
+
+	public void setInstanceTime(Date instanceTime) {
+		this.instanceTime = instanceTime;
+	}
+
+	public void setRemindersShown(char[] remindersShown) {
+		this.remindersShown = remindersShown;
+	}
+
+	public void setShown(boolean shown) {
+		this.shown = shown;
+	}
+
+	public String toString() {
+		return "ReminderInstance(hidden=" + this.isHidden() + ", instanceTime=" + this.getInstanceTime() + ", remindersShown=" + java.util.Arrays.toString(this.getRemindersShown()) + ", shown=" + this.isShown() + ")";
+	}
 }
