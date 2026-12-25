@@ -112,10 +112,7 @@ public class ColorComboBox extends JComboBox<String> {
             }
         }
 
-        public boolean isActive() {
-            return this.active;
-        }
-
+      
         public void setActive(boolean active) {
             this.active = active;
         }

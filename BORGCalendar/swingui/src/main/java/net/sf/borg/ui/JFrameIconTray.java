@@ -195,11 +195,11 @@ public class JFrameIconTray extends View implements Prefs.Listener, TrayIconProx
 		}
 
 		JMenuItem item = new JMenuItem(Resource.getResourceString("Open_Calendar"));
-		item.addActionListener(e -> UIControl.toFront());
+		item.addActionListener(_ -> UIControl.toFront());
 		popup.add(item);
 
 		item = new JMenuItem(Resource.getResourceString("Show_Pops"));
-		item.addActionListener(e -> {
+		item.addActionListener(_ -> {
 			ReminderManager rm = ReminderManager.getReminderManager();
 			if (rm != null) {
 				rm.showAll();
@@ -208,7 +208,7 @@ public class JFrameIconTray extends View implements Prefs.Listener, TrayIconProx
 		popup.add(item);
 
 		item = new JMenuItem(Resource.getResourceString("Hide_Pops"));
-		item.addActionListener(e -> {
+		item.addActionListener(_ -> {
 			ReminderManager rm = ReminderManager.getReminderManager();
 			if (rm != null) {
 				rm.hideAll();
@@ -221,19 +221,19 @@ public class JFrameIconTray extends View implements Prefs.Listener, TrayIconProx
 		popup.add(actionMenuContainer);
 
 		item = new JMenuItem(Resource.getResourceString("Options"));
-		item.addActionListener(e -> OptionsView.getReference().setVisible(true));
+		item.addActionListener(_ -> OptionsView.getReference().setVisible(true));
 		popup.add(item);
 
 		popup.addSeparator();
 
 		item = new JMenuItem(Resource.getResourceString("About"));
-		item.addActionListener(e -> MainMenu.AboutMIActionPerformed());
+		item.addActionListener(_ -> MainMenu.AboutMIActionPerformed());
 		popup.add(item);
 
 		popup.addSeparator();
 
 		item = new JMenuItem(Resource.getResourceString("Exit"));
-		item.addActionListener(e -> UIControl.shutDownUI());
+		item.addActionListener(_ -> UIControl.shutDownUI());
 		popup.add(item);
 
 		return popup;
@@ -259,7 +259,7 @@ public class JFrameIconTray extends View implements Prefs.Listener, TrayIconProx
 		JPopupMenu popup = new JPopupMenu();
 
 		JMenuItem item = new JMenuItem("Upload Database");
-		item.addActionListener(e -> {
+		item.addActionListener(_ -> {
 			try {
 				GDrive.getReference().vacuumAndUpload();
 			} catch (Exception ex) {

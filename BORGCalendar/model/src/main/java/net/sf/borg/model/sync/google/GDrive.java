@@ -32,7 +32,6 @@ import com.google.api.client.extensions.java6.auth.oauth2.AuthorizationCodeInsta
 import com.google.api.client.extensions.jetty.auth.oauth2.LocalServerReceiver;
 import com.google.api.client.googleapis.auth.oauth2.GoogleAuthorizationCodeFlow;
 import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets;
-import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
 import com.google.api.client.http.FileContent;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.JsonFactory;
@@ -83,7 +82,7 @@ public class GDrive {
 			return;
 
 		// Build a new authorized API client service.
-		final NetHttpTransport HTTP_TRANSPORT = GoogleNetHttpTransport.newTrustedTransport();
+		final NetHttpTransport HTTP_TRANSPORT = new NetHttpTransport();
 		service = new Drive.Builder(HTTP_TRANSPORT, JSON_FACTORY, getCredentials(HTTP_TRANSPORT))
 				.setApplicationName(APPLICATION_NAME).build();
 
@@ -257,7 +256,7 @@ public class GDrive {
 			exitIcon = new ImageIcon(); // Fallback
 		}
 		JButton exitButton = new JButton("Exit the program", exitIcon);
-		exitButton.addActionListener(e -> {
+		exitButton.addActionListener(_ -> {
 
 			log.info("Exiting the program.");
 			System.exit(0); // Terminate the application
@@ -275,7 +274,7 @@ public class GDrive {
 		// Optional: Set the button to be the default action
 		dialog.getRootPane().setDefaultButton(proceedButton1);
 
-		proceedButton1.addActionListener(e -> {
+		proceedButton1.addActionListener(_ -> {
 			// Get the checkbox state
 			log.info("User chose 'Proceed Anyway'.");
 
@@ -285,7 +284,7 @@ public class GDrive {
 
 		JButton proceedButton2 = new JButton("Download DB and Proceed", exitIcon);
 
-		proceedButton2.addActionListener(e -> {
+		proceedButton2.addActionListener(_ -> {
 			// Get the checkbox state
 			log.info("User chose 'Download and Proceed'.");
 
@@ -361,7 +360,7 @@ public class GDrive {
 			exitIcon = new ImageIcon(); // Fallback
 		}
 		JButton exitButton = new JButton("Yes, Upload", exitIcon);
-		exitButton.addActionListener(e -> {
+		exitButton.addActionListener(_ -> {
 			try {
 
 				JDialog loadingDialog = new JDialog(ownerFrame, "Please Wait", true);
@@ -421,7 +420,7 @@ public class GDrive {
 		// Optional: Set the button to be the default action
 		dialog.getRootPane().setDefaultButton(proceedButton1);
 
-		proceedButton1.addActionListener(e -> {
+		proceedButton1.addActionListener(_ -> {
 			// Get the checkbox state
 			log.info("User chose 'exit wihtout uploading'.");
 
@@ -538,7 +537,7 @@ public class GDrive {
 			exitIcon = new ImageIcon(); // Fallback
 		}
 		JButton exitButton = new JButton("Exit", exitIcon);
-		exitButton.addActionListener(e -> {
+		exitButton.addActionListener(_ -> {
 			dialog.dispose();
 			System.exit(0);
 
@@ -560,7 +559,7 @@ public class GDrive {
 			// Optional: Set the button to be the default action
 			dialog.getRootPane().setDefaultButton(proceedButton1);
 
-			proceedButton1.addActionListener(e -> {
+			proceedButton1.addActionListener(_ -> {
 				// Get the checkbox state
 				log.info("user chose to proceed");
 

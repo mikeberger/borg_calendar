@@ -143,7 +143,7 @@ public class UpgradeCheck {
 			exitIcon = new ImageIcon(); // Fallback
 		}
 		JButton exitButton = new JButton("Exit the program", exitIcon);
-		exitButton.addActionListener(e -> {
+		exitButton.addActionListener(_ -> {
 			// Get the checkbox state before exiting
 			if (dontShowAgain.isSelected()) {
 				System.out.println("User chose 'Do not show this again' before exiting.");
@@ -172,7 +172,7 @@ public class UpgradeCheck {
 		// Optional: Set the button to be the default action
 		dialog.getRootPane().setDefaultButton(proceedButton);
 
-		proceedButton.addActionListener(e -> {
+		proceedButton.addActionListener(_ -> {
 			// Get the checkbox state
 			System.out.println("User chose 'Proceed Anyway'.");
 			if (dontShowAgain.isSelected()) {
