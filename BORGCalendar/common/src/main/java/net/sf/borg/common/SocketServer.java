@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketException;
 import java.util.logging.Logger;
 
 /**
@@ -30,7 +31,12 @@ public class SocketServer extends Thread {
 	    // Initialize the streams and start the thread
 	    public Connection(Socket client_socket, SocketHandler handler) {
 	        this.client = client_socket;
-	        this.handler_1 = handler;
+            try {
+                this.client.setSoTimeout(5000);
+            } catch (SocketException e) {
+                e.printStackTrace();
+            }
+            this.handler_1 = handler;
 	        try { 
 	            this.in = new BufferedReader(new InputStreamReader(this.client.getInputStream()));
 	            this.out = new PrintStream(this.client.getOutputStream());
@@ -80,7 +86,8 @@ public class SocketServer extends Thread {
      */
     public SocketServer(int port, SocketHandler handler) {
         this.handler_ = handler;
-        try { this.listen_socket = new ServerSocket(port); }
+        try { this.listen_socket = new ServerSocket(
+				port, 50, java.net.InetAddress.getLoopbackAddress()); }
         catch (IOException e) { fail(e, "Exception creating server socket"); }
         log.info("Server: listening on port " + port);
         this.setName("Socket Server");
