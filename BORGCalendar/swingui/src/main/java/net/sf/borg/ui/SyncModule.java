@@ -17,7 +17,6 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingWorker;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import net.fortuna.ical4j.vcard.VCard;
 import net.sf.borg.common.Errmsg;
 import net.sf.borg.common.IOHelper;
 import net.sf.borg.common.LogViewer;
@@ -32,7 +31,6 @@ import net.sf.borg.model.Model.ChangeEvent;
 import net.sf.borg.model.sync.SyncLog;
 import net.sf.borg.model.sync.google.GCal;
 import net.sf.borg.model.sync.google.GDrive;
-import net.sf.borg.model.sync.ical.CardDav;
 import net.sf.borg.model.sync.ical.ICal;
 import net.sf.borg.ui.MultiView.Module;
 import net.sf.borg.ui.MultiView.ViewType;
@@ -169,59 +167,7 @@ public class SyncModule implements Module, Prefs.Listener, Model.Listener {
 
 		m.add(icsmenu);
 
-		JMenu vcardmenu = new JMenu("VCARD");
 
-		JMenuItem impvc = new JMenuItem();
-		impvc.setText(Resource.getResourceString("ImportFile"));
-		impvc.addActionListener(new ActionListener() {
-
-			@Override
-			public void actionPerformed(ActionEvent arg0) {
-
-				// prompt for a file
-				JFileChooser chooser = new JFileChooser();
-				FileNameExtensionFilter filter = new FileNameExtensionFilter("VCARD", "vcs", "VCS", "vcf", "VCF",
-						"vcard", "VCARD");
-				chooser.setFileFilter(filter);
-				chooser.setCurrentDirectory(new File("."));
-				chooser.setDialogTitle(Resource.getResourceString("choose_file"));
-				chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-
-				int returnVal = chooser.showOpenDialog(null);
-				if (returnVal != JFileChooser.APPROVE_OPTION)
-					return;
-
-				String s = chooser.getSelectedFile().getAbsolutePath();
-
-				try {
-
-					List<VCard> vcards = CardDav.importVcardFromFile(s);
-					String warning = CardDav.importVCard(vcards);
-					if (warning != null && !warning.isEmpty())
-						Errmsg.getErrorHandler().notice(warning);
-					CategoryModel.syncModels();
-				} catch (Exception e) {
-					Errmsg.getErrorHandler().errmsg(e);
-				}
-
-			}
-		});
-
-		vcardmenu.add(impvc);
-		
-		JMenuItem expvc = new JMenuItem();
-		expvc.setText(Resource.getResourceString("exportToFile"));
-		expvc.addActionListener(new ActionListener() {
-
-			@Override
-			public void actionPerformed(ActionEvent arg0) {
-				exportVcard();
-			}
-		});
-
-		vcardmenu.add(expvc);
-
-		m.add(vcardmenu);
 
 		JMenu gcalmenu = new JMenu("Google");
 		JMenuItem gcalsyncmi = new JMenuItem("Sync");
@@ -479,36 +425,7 @@ public class SyncModule implements Module, Prefs.Listener, Model.Listener {
 		}
 	}
 
-	private static void exportVcard() {
 
-		// prompt for a file
-		JFileChooser chooser = new JFileChooser();
-		chooser.setCurrentDirectory(new File("."));
-		FileNameExtensionFilter filter = new FileNameExtensionFilter("VCARD", "vcs", "VCS", "VCF", "vcf", "vcard",
-				"VCARD");
-		chooser.setFileFilter(filter);
-		chooser.setDialogTitle(Resource.getResourceString("choose_file"));
-		chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-
-		int returnVal = chooser.showSaveDialog(null);
-		if (returnVal != JFileChooser.APPROVE_OPTION)
-			return;
-
-		String s = chooser.getSelectedFile().getAbsolutePath();
-
-		// auto append extension
-		if (chooser.getFileFilter() != chooser.getAcceptAllFileFilter()) {
-			if (!s.contains(".")) {
-				s += ".vcf";
-			}
-		}
-
-		try {
-			CardDav.exportToFile(s);
-		} catch (Exception e) {
-			Errmsg.getErrorHandler().errmsg(e);
-		}
-	}
 
 	@Override
 	public Component getComponent() {
