@@ -33,7 +33,7 @@
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>buildnumber-maven-plugin</artifactId>
-				<version>1.4</version>
+				<version>3.4.1</version>
 				<executions>
 					<execution>
 						<phase>initialize</phase>
@@ -43,7 +43,7 @@
 					</execution>
 				</executions>
 				<configuration>
-					<timestampFormat>{0, date, yyyy-MM-dd HH:mm:ss}</timestampFormat>
+					<timestampFormat>yyyy-MM-dd HH:mm:ss</timestampFormat>
 					<revisionOnScmFailure>no-git-found</revisionOnScmFailure>
 					<doCheck>false</doCheck>
 					<doUpdate>false</doUpdate>
